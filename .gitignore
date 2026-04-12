@@ -1,0 +1,4 @@
+vault-infra/terraform.tfvars
+vault-infra/.terraform/
+vault-infra/terraform.tfstate
+vault-infra/terraform.tfstate.backup
