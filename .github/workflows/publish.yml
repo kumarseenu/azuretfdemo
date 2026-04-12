@@ -25,6 +25,7 @@ jobs:
           method: jwt
           role: github-actions-azure
           exportToken: true
+          jwtGithubAudience: https://vault.hashicorp.com
 
       - name: Get Dynamic Azure Credentials from Vault
         id: azure-creds
@@ -53,21 +54,4 @@ jobs:
             terraform validate
             cd -
           done
-        env:
-          ARM_CLIENT_ID: ${{ env.AZURE_CLIENT_ID }}
-          ARM_CLIENT_SECRET: ${{ env.AZURE_CLIENT_SECRET }}
-          ARM_SUBSCRIPTION_ID: ${{ env.AZURE_SUBSCRIPTION_ID }}
-          ARM_TENANT_ID: ${{ env.AZURE_TENANT_ID }}
-
-      - name: Publish module version to Terraform Cloud
-        run: |
-          TAG=${GITHUB_REF#refs/tags/}
-          MODULE_NAME=$(echo $GITHUB_REPOSITORY | cut -d'/' -f2)
-
-          curl -s \
-            --header "Authorization: Bearer ${{ secrets.TF_API_TOKEN }}" \
-            --header "Content-Type: application/vnd.api+json" \
-            --data "{\"data\":{\"type\":\"registry-module-versions\",\"attributes\":{\"version\":\"${TAG#v}\"}}}" \
-            https://app.terraform.io/api/v2/organizations/dylan-terraform/registry-modules/private/dylan-terraform/${MODULE_NAME}/versions
-
-          echo "Published version ${TAG} to Terraform Cloud"
+        env
