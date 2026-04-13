@@ -30,7 +30,6 @@ Production-Grade Terraform Module Library on Azure with HashiCorp Vault and Terr
 11. [Part 7 — Security Hardening](#part-7--security-hardening)
 12. [Complete Repository Structure](#complete-repository-structure)
 13. [Lessons Learned](#lessons-learned)
-14. [Interview Talking Points](#interview-talking-points)
 
 ---
 
@@ -1077,20 +1076,3 @@ az ad sp credential reset --id <app-id>
 ```
 
 The `.gitignore` must be committed before any file containing secrets.
-
----
-
-## Interview Talking Points
-
-Lead with the security architecture:
-
-> "I built a private Terraform module library published to Terraform Cloud, secured with HashiCorp Vault issuing dynamic Azure credentials to the pipeline via GitHub OIDC. No Azure credentials are stored in GitHub secrets — Vault issues a service principal at the start of each pipeline run and revokes it when the TTL expires. The entire Vault configuration is itself managed as Terraform code."
-
-Be ready to go deep on:
-
-- **How Vault JWT auth works** — GitHub signs an OIDC token, Vault fetches GitHub's public keys from the discovery endpoint to verify the signature, then checks the `sub` claim against the bound claims on the role
-- **Why dynamic credentials beat static secrets** — nothing to rotate, nothing stored at rest, automatic revocation, per-run audit trail
-- **`terraform validate` vs `terraform plan`** — validate checks syntax without provider calls; plan calls the provider API to diff current vs desired state
-- **Why a module registry matters** — enforces organizational standards, semantic versioning, tested building blocks, single place for provider upgrades
-- **AzureRM v4.x changes** — demonstrates awareness of provider lifecycle and the importance of version pinning
-- **What conventional commits give you** — readable history, enables automated changelog generation, signals engineering discipline to reviewers
