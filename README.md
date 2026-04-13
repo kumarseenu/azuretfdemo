@@ -1,4 +1,4 @@
- Building a Production-Grade Terraform Module Library on Azure with HashiCorp Vault and Terraform Cloud
+Production-Grade Terraform Module Library on Azure with HashiCorp Vault and Terraform Cloud
 
 **Author:** Dylan Bryson    
 **Stack:** Azure · Terraform · HashiCorp Vault · GitHub Actions · Terraform Cloud  
